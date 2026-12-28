@@ -6,7 +6,7 @@ export function FullscreenToggle({ isFullscreen, onToggle, supported }) {
   return (
     <button
       type="button"
-      className="btn btn--icon btn--ghost"
+      className="btn btn--icon btn--ghost topbar__fullscreen"
       onClick={onToggle}
       title={isFullscreen ? 'Exit fullscreen' : 'Go fullscreen'}
       aria-label={isFullscreen ? 'Exit fullscreen' : 'Go fullscreen'}

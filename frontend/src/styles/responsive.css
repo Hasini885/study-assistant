@@ -1,8 +1,11 @@
 /* ------------------------------------------------------- responsive shell -- */
 
 @media (max-width: 900px) {
-  /* The shell unwinds: normal page scroll, sidebar becomes a drawer. */
+  /* The shell unwinds: normal page scroll, sidebar becomes a drawer.
+     minmax(0, …) lets each column shrink below its content, so a wide child
+     can't push the whole page sideways on a phone. */
   .app {
+    grid-template-columns: minmax(0, 1fr);
     height: auto;
     min-height: 100dvh;
     overflow: visible;
@@ -22,7 +25,7 @@
   }
 
   .app__body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sidebar {
@@ -59,6 +62,35 @@
 @media (max-width: 560px) {
   .topbar {
     padding: 0 10px;
+    gap: 8px;
+  }
+
+  .topbar__brand {
+    gap: 8px;
+  }
+
+  .topbar__brand > :last-child {
+    min-width: 0;
+  }
+
+  .topbar__title {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar__actions {
+    gap: 2px;
+  }
+
+  /* A phone browser is already full width; the title needs the room more. */
+  .topbar__fullscreen {
+    display: none;
+  }
+
+  .tab {
+    flex: 1 1 auto;
+    padding-inline: 4px;
   }
 
   .main {

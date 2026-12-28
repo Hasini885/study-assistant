@@ -8,6 +8,10 @@ reviews. When the cards come from your notes, every one is checked against them.
 The model returns structured JSON. The app parses it, repairs what it can, drops what it can't, says
 what it did, and renders interactive study tools. There is no chat window anywhere.
 
+![Study Assistant demo: notes become flashcards, then a browse grid and a quiz](docs/demo.gif)
+
+*Recorded from the app with sample AI output, so the wait for the model is shorter than in real use.*
+
 ---
 
 ## Quick start

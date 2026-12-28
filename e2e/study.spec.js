@@ -123,3 +123,20 @@ test('a share link opens the set in another tab', async ({ page, context }) => {
   await expect(other.getByRole('heading', { name: 'Cell energy' })).toBeVisible();
   await expect(other.getByRole('button', { name: 'Start studying' })).toHaveCount(0);
 });
+
+test('the study screens fit a phone without scrolling sideways', async ({ page }) => {
+  await mockApi(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await generate(page);
+
+  const pageWidth = () => page.locator('html').evaluate((html) => html.scrollWidth);
+
+  for (const width of [390, 360, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const tab of [/Flashcards/, /Browse/, /Quiz/]) {
+      await page.getByRole('tab', { name: tab }).click();
+      // Polled: the tab highlight slides to its new place after a resize.
+      await expect.poll(pageWidth, { message: `${tab} at ${width}px` }).toBeLessThanOrEqual(width);
+    }
+  }
+});

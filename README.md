@@ -8,12 +8,6 @@ reviews. When the cards come from your notes, every one is checked against them.
 The model returns structured JSON. The app parses it, repairs what it can, drops what it can't, says
 what it did, and renders interactive study tools. There is no chat window anywhere.
 
-<!-- TODO: record a short GIF (paste notes → cards stream in → flip → grade → quiz) and save it as docs/demo.gif -->
-
-![Study Assistant demo](docs/demo.gif)
-
-**Full demo video:** [watch on …](https://example.com/replace-with-your-video-link) <!-- TODO: replace with the hosted video URL -->
-
 ---
 
 ## Quick start
@@ -69,7 +63,7 @@ no animation library.
 |---|---|
 | `npm start` | API + app in development |
 | `npm test` | 176 backend tests (`node --test`) + 103 frontend tests (Vitest + Testing Library) |
-| `npm run test:e2e` | 3 Playwright tests against the production build, with the production CSP and a mocked API |
+| `npm run test:e2e` | 4 Playwright tests against the production build, with the production CSP and a mocked API |
 | `npm run lint` / `npm run format:check` | ESLint and Prettier |
 | `npm run typecheck` | Type-checks the shared contract (`backend/shared`, JSDoc + `// @ts-check`) |
 | `npm run build` | Production build into `dist/` |
